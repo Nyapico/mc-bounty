@@ -1,0 +1,14 @@
+name: DomBounty
+version: 1.0.0
+main: net.domcraft.bounty.DomBounty
+api-version: '1.21'
+softdepend: [Vault, ExcellentEconomy, MySqlPlayerBridge]
+libraries:
+  - com.mysql:mysql-connector-j:9.2.0
+commands:
+  bounty:
+    description: 共通探索バウンティの進捗と受領
+    usage: /bounty [claim <課題UUID>]
+permissions:
+  dombounty.use:
+    default: true

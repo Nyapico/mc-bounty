@@ -1,0 +1,26 @@
+# candidate only; activation requires the evidence in README.md.
+enabled: false
+catalog-verified: false
+claims-enabled: false
+# Deployment must set the actual hosting server UUID (not the world UUID).
+server-uuid: "00000000-0000-0000-0000-000000000000"
+allowed-world-uuids:
+  - "00000000-0000-0000-0000-000000000001" # Main candidate
+  - "00000000-0000-0000-0000-000000000002" # Sigen candidate
+database:
+  # Dedicated shared MySQL schema. Credentials are read from environment only.
+  url-env: DOMBOUNTY_JDBC_URL
+  user-env: DOMBOUNTY_DB_USER
+  password-env: DOMBOUNTY_DB_PASSWORD
+  connect-timeout-ms: 1500
+  socket-timeout-ms: 2500
+  # false: operator applies bundled V001 SQL before activation.
+  create-schema: false
+claims:
+  # Enable only after reviewing the configured Vault provider's synchronous credit behavior.
+  vault-once-reviewed: false
+  expected-provider: ""
+# Candidate worlds are registered in bounty_world_epoch, initially enabled=false.
+# Main world: 00000000-0000-0000-0000-000000000001
+# Sigen world: 00000000-0000-0000-0000-000000000002
+# Baseline: approved-production-baselines.json (2026-10-09); recheck at deployment.
